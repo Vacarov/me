@@ -1,5 +1,5 @@
 export const site = {
-  name: "Your name",
+  name: "My name",
   role: "Role",
   intro:
     "A short line about what you do and the kind of work you want to be known for. Replace this in src/content.js.",

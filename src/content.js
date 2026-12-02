@@ -69,7 +69,8 @@ export const site = {
       slug: "set-show-bet",
       title: "Set Show & Bet",
       players: "Two players",
-      summary: "Two players get ready, then each sets seven cups with coins.",
+      summary:
+        "Two devices, hidden cups, then seven reveals. The higher coin takes the round.",
     },
   ],
   contact: {

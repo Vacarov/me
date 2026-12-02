@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link, NavLink } from "react-router-dom"
 import { site } from "../content.js"
 
 export default function Header() {
@@ -26,19 +27,29 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#top">
+      <Link className="brand" to="/">
         {site.name}
-      </a>
+      </Link>
       <nav aria-label="Sections">
         <ul>
+          <li>
+            <NavLink
+              to="/games"
+              className={({ isActive }) =>
+                isActive ? "nav-games is-active" : "nav-games"
+              }
+            >
+              Games
+            </NavLink>
+          </li>
           {site.nav.map((item) => (
             <li key={item.id}>
-              <a
-                href={`#${item.id}`}
+              <Link
+                to={{ pathname: "/", hash: `#${item.id}` }}
                 aria-current={current === item.id ? "true" : undefined}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

@@ -1,0 +1,254 @@
+.set-show-lead {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.ready-row,
+.player-boards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ready-row {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.ready-button,
+.lock-button {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.9rem;
+  background: var(--gold);
+  color: #1a140d;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.ready-button:hover,
+.lock-button:hover:not(:disabled) {
+  background: #f3d7a8;
+}
+
+.ready-button.is-ready,
+.lock-button:disabled {
+  color: var(--gold);
+  background: transparent;
+  cursor: default;
+}
+
+.player-board {
+  padding: 1.25rem;
+  background:
+    linear-gradient(160deg, rgba(231, 196, 138, 0.08), transparent 42%),
+    var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+
+.player-board.is-locked {
+  border-color: rgba(231, 196, 138, 0.55);
+}
+
+.player-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.player-board-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.player-board-head h2::before {
+  content: none;
+}
+
+.sum {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sum.is-over {
+  color: #e7b2a4;
+}
+
+.cups {
+  display: flex;
+  gap: 0.55rem;
+  margin: 1.1rem 0 0;
+  padding: 0.4rem 0 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.cups li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 4.4rem;
+}
+
+.cup {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 4.2rem;
+  height: 5rem;
+  padding: 0 0 0.55rem;
+  border: 0;
+  border-radius: 0.35rem 0.35rem 1rem 1rem;
+  cursor: pointer;
+}
+
+.cup:disabled {
+  cursor: default;
+}
+
+.cup-rim {
+  position: absolute;
+  top: -0.28rem;
+  left: -0.22rem;
+  width: calc(100% + 0.44rem);
+  height: 0.72rem;
+  border: 2px solid rgba(231, 196, 138, 0.75);
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cup-dark {
+  background: #2a241c;
+  color: var(--ink);
+}
+
+.cup-dark-grey {
+  background: #6d665c;
+  color: var(--ink);
+}
+
+.cup-easy-grey {
+  background: #d9d3c8;
+  color: #1a140d;
+}
+
+.cup-white {
+  background: #f7f4ee;
+  color: #1a140d;
+}
+
+.cup.is-broken {
+  outline: 2px solid #e7b2a4;
+  outline-offset: 3px;
+}
+
+.cup-empty {
+  color: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.cup-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.coin {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f8e7c4, var(--gold) 45%, #a67c45);
+  color: #1a140d;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 620;
+  box-shadow: inset 0 -2px 0 rgba(90, 60, 24, 0.35);
+}
+
+.coin-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.tray-coin {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.4rem 0.28rem 0.28rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tray-coin.is-selected {
+  border-color: var(--gold);
+  background: rgba(231, 196, 138, 0.12);
+}
+
+.tray-coin:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.coin-count {
+  font-size: 0.78rem;
+}
+
+.setup-notes {
+  min-height: 1.4rem;
+  margin-top: 0.8rem;
+}
+
+.setup-notes p {
+  margin: 0.2rem 0 0;
+  color: #e7b2a4;
+  font-size: 0.95rem;
+}
+
+.setup-notes .is-set {
+  color: var(--gold);
+}
+
+.lock-button {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .player-board-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ready-button,
+  .lock-button,
+  .cup,
+  .tray-coin {
+    transition: none;
+  }
+}

@@ -58,6 +58,20 @@ export const site = {
       },
     ],
   },
+  games: [
+    {
+      slug: "knight-move",
+      title: "Knight Move",
+      players: "One player",
+      summary: "Ride one knight through every square. A square, once left, stays closed.",
+    },
+    {
+      slug: "set-show-bet",
+      title: "Set Show & Bet",
+      players: "Two players",
+      summary: "Two players get ready, then each sets seven cups with coins.",
+    },
+  ],
   contact: {
     heading: "Contact",
     line: "A line about how you prefer to be reached.",

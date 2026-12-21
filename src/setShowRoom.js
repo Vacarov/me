@@ -19,10 +19,14 @@ export function hostKey(code) {
   return `set-show-host:${code}`
 }
 
+export function saveKey(code) {
+  return `set-show-state:${code}`
+}
+
 export function openTable({ code, asHost, onMessage, onPeerChange, onError }) {
   const peer = new Peer(asHost ? `${PREFIX}${code}` : undefined)
   let conn = null
-  let retry = 0
+  let retryTimer = 0
   let destroyed = false
 
   function status(next) {
@@ -105,7 +109,8 @@ export function openTable({ code, asHost, onMessage, onPeerChange, onError }) {
   peer.on("error", (error) => {
     if (destroyed) return
     if (!asHost && error?.type === "peer-unavailable") {
-      retry = window.setTimeout(join, 1600)
+      window.clearTimeout(retryTimer)
+      retryTimer = window.setTimeout(join, 1600)
       status({ connected: false, waiting: false })
       return
     }
@@ -120,7 +125,7 @@ export function openTable({ code, asHost, onMessage, onPeerChange, onError }) {
     send,
     destroy() {
       destroyed = true
-      window.clearTimeout(retry)
+      window.clearTimeout(retryTimer)
       conn?.close()
       peer.destroy()
     },

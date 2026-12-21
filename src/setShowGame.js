@@ -8,10 +8,6 @@ export const CUPS = [
   { kind: "dark", label: "Dark" },
 ]
 
-export function cupColor(index) {
-  return CUPS[index]
-}
-
 export const LIMIT = 30
 export const ROUNDS = 7
 export const WIN_AT = 4
@@ -25,22 +21,17 @@ export function emptyCups() {
   return Array(CUPS.length).fill(null)
 }
 
-export function emptyUsed() {
-  return [Array(CUPS.length).fill(false), Array(CUPS.length).fill(false)]
-}
-
 export function freshMatch() {
   return {
     phase: "ready",
     ready: [false, false],
     locked: [false, false],
-    used: emptyUsed(),
+    used: [Array(CUPS.length).fill(false), Array(CUPS.length).fill(false)],
     cups: [null, null],
     lead: null,
     scores: [0, 0],
     leader: 0,
     history: [],
-    last: null,
   }
 }
 
@@ -65,8 +56,6 @@ export function review(cups) {
 
 export function reduce(state, action) {
   switch (action.type) {
-    case "sync":
-      return action.match ?? state
     case "restart":
       if (state.phase !== "over") return state
       return freshMatch()
@@ -84,7 +73,7 @@ export function reduce(state, action) {
       if (state.phase !== "setup") return state
       const locked = [...state.locked]
       locked[action.seat] = true
-      const cups = [...(state.cups ?? [null, null])]
+      const cups = [...state.cups]
       if (action.cups) cups[action.seat] = action.cups
       return {
         ...state,
@@ -104,7 +93,6 @@ export function reduce(state, action) {
           cupIndex: action.cupIndex,
           coin: action.coin,
         },
-        last: null,
       }
     }
     case "respond": {
@@ -138,7 +126,6 @@ export function reduce(state, action) {
         scores,
         used,
         history,
-        last: { lead: state.lead, respond, winner },
         lead: null,
         leader: finished ? state.leader : 1 - state.leader,
         phase: finished ? "over" : "play",
@@ -154,15 +141,20 @@ export function roundWord(winner, seat) {
   return winner === seat ? "You win the round." : "You lost the round."
 }
 
+export function winnerOf(scores) {
+  if (scores[0] === scores[1]) return null
+  return scores[0] > scores[1] ? 0 : 1
+}
+
 export function matchWord(scores, seat) {
-  if (scores[0] === scores[1]) return "Tie."
-  const winner = scores[0] > scores[1] ? 0 : 1
+  const winner = winnerOf(scores)
+  if (winner == null) return "Tie."
   return winner === seat ? "You win." : "You lost."
 }
 
 export function coinFor(state, seat, cupIndex, mine, myCups) {
   if (mine) return myCups[cupIndex]
-  const revealed = state.phase === "over" || state.used?.[seat]?.[cupIndex]
+  const revealed = state.phase === "over" || state.used[seat][cupIndex]
   if (!revealed) return null
-  return state.cups?.[seat]?.[cupIndex] ?? null
+  return state.cups[seat]?.[cupIndex] ?? null
 }

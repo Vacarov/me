@@ -6,7 +6,6 @@ import {
   NAMES,
   ROUNDS,
   WIN_AT,
-  cupColor,
   coinFor,
   emptyCups,
   freshMatch,
@@ -15,12 +14,9 @@ import {
   reduce,
   review,
   roundWord,
+  winnerOf,
 } from "../setShowGame.js"
-import { hostKey, makeTableCode, openTable, tableUrl } from "../setShowRoom.js"
-
-function saveKey(code) {
-  return `set-show-state:${code}`
-}
+import { hostKey, makeTableCode, openTable, saveKey, tableUrl } from "../setShowRoom.js"
 
 function loadSaved(code) {
   try {
@@ -54,11 +50,19 @@ export default function SetShow() {
   const [seenPeer, setSeenPeer] = useState(false)
   const [waiting, setWaiting] = useState(Boolean(table) && asHost)
   const [selected, setSelected] = useState(null)
-  const [myCups, setMyCups] = useState(() => bootSave()?.myCups ?? emptyCups())
-  const [stock, setStock] = useState(() => bootSave()?.stock ?? makeStock())
-  const [match, setMatch] = useState(() => bootSave()?.match ?? freshMatch())
+  const [saved] = useState(bootSave)
+  const [myCups, setMyCups] = useState(() => saved?.myCups ?? emptyCups())
+  const [stock, setStock] = useState(() => saved?.stock ?? makeStock())
+  const [match, setMatch] = useState(() => saved?.match ?? freshMatch())
 
   const sendRef = useRef(() => false)
+  const matchRef = useRef(match)
+
+  function resetHands() {
+    setMyCups(emptyCups())
+    setStock(makeStock())
+    setSelected(null)
+  }
 
   useEffect(() => {
     if (!table) return undefined
@@ -71,11 +75,7 @@ export default function SetShow() {
           if (!asHost && action.match) setMatch(action.match)
           return
         }
-        if (action?.type === "restart") {
-          setMyCups(emptyCups())
-          setStock(makeStock())
-          setSelected(null)
-        }
+        if (action?.type === "restart") resetHands()
         setMatch((current) => reduce(current, action))
       },
       onPeerChange(next) {
@@ -104,8 +104,12 @@ export default function SetShow() {
   }, [table, asHost])
 
   useEffect(() => {
-    if (connected && asHost) sendRef.current({ type: "sync", match })
-  }, [connected, asHost, match])
+    matchRef.current = match
+  }, [match])
+
+  useEffect(() => {
+    if (connected && asHost) sendRef.current({ type: "sync", match: matchRef.current })
+  }, [connected, asHost])
 
   useEffect(() => {
     if (!table) return
@@ -124,9 +128,7 @@ export default function SetShow() {
     const code = makeTableCode()
     sessionStorage.setItem(hostKey(code), "1")
     setMatch(freshMatch())
-    setMyCups(emptyCups())
-    setStock(makeStock())
-    setSelected(null)
+    resetHands()
     setSeenPeer(false)
     setForceGuest(false)
     setSearchParams({ table: code })
@@ -138,9 +140,7 @@ export default function SetShow() {
     if (code.length < 4) return
     sessionStorage.removeItem(hostKey(code))
     setMatch(freshMatch())
-    setMyCups(emptyCups())
-    setStock(makeStock())
-    setSelected(null)
+    resetHands()
     setSeenPeer(false)
     setForceGuest(true)
     setSearchParams({ table: code })
@@ -155,9 +155,7 @@ export default function SetShow() {
     setWaiting(false)
     setLinkError("")
     setMatch(freshMatch())
-    setMyCups(emptyCups())
-    setStock(makeStock())
-    setSelected(null)
+    resetHands()
     setSearchParams({})
   }
 
@@ -176,37 +174,32 @@ export default function SetShow() {
     setSelected((current) => (current === value ? null : value))
   }
 
-  function placeCoin(cupIndex) {
-    if (match.phase !== "setup" || match.locked[seat]) return
-    if (selected == null) {
-      const sitting = myCups[cupIndex]
-      if (sitting == null) return
-      setStock((current) => {
-        const next = [...current]
-        next[sitting] += 1
-        return next
-      })
-      setMyCups((current) => {
-        const next = [...current]
-        next[cupIndex] = null
-        return next
-      })
-      return
-    }
-    if (stock[selected] === 0) return
+  function setCup(cupIndex, value) {
     setStock((current) => {
       const next = [...current]
       const sitting = myCups[cupIndex]
       if (sitting != null) next[sitting] += 1
-      next[selected] -= 1
+      if (value != null) next[value] -= 1
       return next
     })
     setMyCups((current) => {
       const next = [...current]
-      next[cupIndex] = selected
+      next[cupIndex] = value
       return next
     })
-    if (stock[selected] === 1) setSelected(null)
+  }
+
+  function placeCoin(cupIndex) {
+    if (match.phase !== "setup" || match.locked[seat]) return
+    if (selected == null) {
+      if (myCups[cupIndex] == null) return
+      setCup(cupIndex, null)
+      return
+    }
+    if (stock[selected] === 0) return
+    const lastOfKind = stock[selected] === 1
+    setCup(cupIndex, selected)
+    if (lastOfKind) setSelected(null)
   }
 
   function lockCups() {
@@ -217,9 +210,7 @@ export default function SetShow() {
 
   function restartMatch() {
     if (match.phase !== "over") return
-    setMyCups(emptyCups())
-    setStock(makeStock())
-    setSelected(null)
+    resetHands()
     dispatch({ type: "restart" })
   }
 
@@ -278,18 +269,15 @@ export default function SetShow() {
   }
 
   const status = review(myCups)
-  const together = connected
-  const myTurnToLead = match.phase === "play" && !match.lead && match.leader === seat
-  const myTurnToAnswer =
-    match.phase === "play" && match.lead && match.leader !== seat
-  const canPickCup = myTurnToLead || myTurnToAnswer
+  const last = lastRound(match)
   const mover = match.lead ? 1 - match.leader : match.leader
+  const myMove = match.phase === "play" && mover === seat
 
   let headline = "Waiting for the other player."
   if (linkError) headline = linkError
-  else if (!together && seenPeer) headline = `${NAMES[other]} left the table.`
-  else if (!together && waiting) headline = "Table is open. Waiting for Player 2."
-  else if (!together) headline = "Looking for Player 1…"
+  else if (!connected && seenPeer) headline = `${NAMES[other]} left the table.`
+  else if (!connected && waiting) headline = "Table is open. Waiting for Player 2."
+  else if (!connected) headline = "Looking for Player 1…"
   else if (match.phase === "ready") {
     headline = match.ready[seat]
       ? `Waiting for ${NAMES[other]} to be ready.`
@@ -307,7 +295,7 @@ export default function SetShow() {
       headline = `Round ${match.history.length + 1}: ${starter} shows a cup first.`
     }
   } else if (match.phase === "over") {
-    headline = matchWord(match.scores, seat)
+    headline = "The match is over."
   }
 
   return (
@@ -316,25 +304,25 @@ export default function SetShow() {
       <h1 id="set-show-title">Set Show &amp; Bet</h1>
       <p className="set-show-lead">{headline}</p>
 
-      {together && match.phase === "play" && (
+      {connected && match.phase === "play" && (
         <p
-          className={canPickCup ? "turn-banner is-yours" : "turn-banner"}
+          className={myMove ? "turn-banner is-yours" : "turn-banner"}
           role="status"
           aria-live="assertive"
         >
-          {canPickCup
-            ? myTurnToLead
-              ? "Your move: show a cup."
-              : "Your move: choose one of your cups."
+          {myMove
+            ? match.lead
+              ? "Your move: choose one of your cups."
+              : "Your move: show a cup."
             : `Waiting for ${NAMES[mover]}.`}
         </p>
       )}
 
       <div
-        className={together ? "presence is-live" : "presence"}
+        className={connected ? "presence is-live" : "presence"}
         role="status"
       >
-        {together
+        {connected
           ? `${NAMES[other]} is at the table.`
           : seenPeer
             ? `${NAMES[other]} left the table.`
@@ -343,7 +331,7 @@ export default function SetShow() {
               : "Player 1 has not entered yet."}
       </div>
 
-      {together && match.phase !== "ready" && (
+      {connected && match.phase !== "ready" && (
         <div className="scoreboard" aria-live="polite">
           <p>
             <span>{NAMES[0]}</span>
@@ -361,13 +349,13 @@ export default function SetShow() {
         </div>
       )}
 
-      {match.last && (
-        <p className={`round-result ${resultTone(match.last.winner, seat)}`}>
-          {roundWord(match.last.winner, seat)}
+      {last && (
+        <p className={`round-result ${resultTone(last.winner, seat)}`}>
+          {roundWord(last.winner, seat)}
         </p>
       )}
 
-      {together && match.phase === "ready" && (
+      {connected && match.phase === "ready" && (
         <div className="ready-row">
           <button
             type="button"
@@ -385,7 +373,7 @@ export default function SetShow() {
         </div>
       )}
 
-      {together && match.phase !== "ready" && (
+      {connected && match.phase !== "ready" && (
         <div className="player-boards">
           <Board
             title="Your cups"
@@ -393,12 +381,11 @@ export default function SetShow() {
             match={match}
             cups={myCups}
             mine
-            toMove={match.phase === "play" && mover === seat}
-            playable={match.phase === "play" && canPickCup}
+            toMove={myMove}
             interactive={
               match.phase === "setup"
                 ? !match.locked[seat]
-                : match.phase === "play" && canPickCup
+                : myMove
             }
             onCup={match.phase === "setup" ? placeCoin : playCup}
             setup={
@@ -431,7 +418,7 @@ export default function SetShow() {
 
       {match.phase === "over" && (
         <div className="match-end">
-          <p className={`match-winner ${resultTone(leadingScore(match.scores), seat)}`}>
+          <p className={`match-winner ${resultTone(winnerOf(match.scores), seat)}`}>
             {matchWord(match.scores, seat)}
           </p>
           <button type="button" className="ready-button" onClick={restartMatch}>
@@ -455,9 +442,8 @@ export default function SetShow() {
   )
 }
 
-function leadingScore(scores) {
-  if (scores[0] === scores[1]) return null
-  return scores[0] > scores[1] ? 0 : 1
+function lastRound(match) {
+  return match.lead ? null : match.history.at(-1)
 }
 
 function resultTone(winner, seat) {
@@ -465,13 +451,16 @@ function resultTone(winner, seat) {
   return winner === seat ? "is-win" : "is-loss"
 }
 
-function playedLast(match, seat, cupIndex) {
-  const last = match.last
+function playedLast(last, seat, cupIndex) {
   if (!last) return false
   return (
     (last.lead.seat === seat && last.lead.cupIndex === cupIndex) ||
     (last.respond.seat === seat && last.respond.cupIndex === cupIndex)
   )
+}
+
+function cx(...parts) {
+  return parts.filter(Boolean).join(" ")
 }
 
 function CupMark({ revealed }) {
@@ -514,19 +503,17 @@ function Board({
   cups,
   mine,
   interactive,
-  playable,
   toMove,
   onCup,
   setup,
 }) {
   const status = review(cups)
-  const boardClass = [
+  const last = lastRound(match)
+  const boardClass = cx(
     "player-board",
-    match.locked[seat] ? "is-locked" : "",
-    toMove ? "is-turn" : "",
-  ]
-    .filter(Boolean)
-    .join(" ")
+    match.locked[seat] && "is-locked",
+    toMove && "is-turn",
+  )
 
   return (
     <article className={boardClass}>
@@ -541,7 +528,7 @@ function Board({
           <p className="sum">{match.locked[seat] ? "Cups are set" : "Setting cups"}</p>
         )}
         {match.phase === "play" && (
-          <p className={mine && toMove ? "sum is-turn-label" : "sum"}>
+          <p className="sum">
             {mine && toMove ? "Your move" : toMove ? "Their move" : "Waiting"}
           </p>
         )}
@@ -551,13 +538,13 @@ function Board({
           {match.lead?.seat === seat ? (
             <>
               <div
-                className={`cup cup-${cupColor(match.lead.cupIndex).kind} is-revealing`}
+                className={`cup cup-${CUPS[match.lead.cupIndex].kind} is-revealing`}
                 aria-hidden="true"
               >
                 <span className="cup-rim" />
               </div>
               <p className="show-slot-label">
-                {cupColor(match.lead.cupIndex).label} · coin hidden
+                {CUPS[match.lead.cupIndex].label} · coin hidden
               </p>
             </>
           ) : (
@@ -573,23 +560,21 @@ function Board({
           const used = match.used[seat][cupIndex]
           const leading =
             mine && match.lead?.seat === seat && match.lead.cupIndex === cupIndex
-          const justShown = playedLast(match, seat, cupIndex)
+          const justShown = playedLast(last, seat, cupIndex)
           const coin = coinFor(match, seat, cupIndex, mine, cups)
           const playing = match.phase === "play" || match.phase === "over"
           const revealed = used || leading
           const showCoin = coin != null && (mine || used || match.phase === "over")
           const broken = mine && status.breaks.includes(cupIndex)
-          const classes = [
+          const classes = cx(
             "cup",
             `cup-${cup.kind}`,
-            broken ? "is-broken" : "",
-            used ? "is-used" : "",
-            leading || justShown ? "is-revealing" : "",
-            playable && !used ? "is-playable" : "",
-            !mine && !used ? "is-secret" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")
+            broken && "is-broken",
+            used && "is-used",
+            (leading || justShown) && "is-revealing",
+            mine && toMove && !used && "is-playable",
+            !mine && !used && "is-secret",
+          )
 
           return (
             <li key={`${cup.kind}-${cupIndex}`}>

@@ -290,10 +290,6 @@
   color: #e7b2a4;
 }
 
-.sum.is-turn-label {
-  color: var(--gold);
-}
-
 .cups {
   display: flex;
   gap: 0.55rem;
@@ -506,10 +502,6 @@
   font-size: 0.95rem;
 }
 
-.setup-notes .is-set {
-  color: var(--gold);
-}
-
 .lock-button {
   margin-top: 0.9rem;
 }
@@ -529,15 +521,5 @@
   .scoreboard p:last-child {
     align-items: flex-start;
     text-align: left;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-.ready-button,
-.lock-button,
-.text-button,
-.cup,
-.tray-coin {
-    transition: none;
   }
 }

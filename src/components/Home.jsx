@@ -2,8 +2,9 @@ import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
 import About from "./About.jsx"
 import Contact from "./Contact.jsx"
+import Education from "./Education.jsx"
 import Hero from "./Hero.jsx"
-import Projects from "./Projects.jsx"
+import Skills from "./Skills.jsx"
 import Work from "./Work.jsx"
 
 export default function Home() {
@@ -19,7 +20,8 @@ export default function Home() {
       <Hero />
       <About />
       <Work />
-      <Projects />
+      <Skills />
+      <Education />
       <Contact />
     </main>
   )

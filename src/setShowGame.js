@@ -14,11 +14,11 @@ export const WIN_AT = 4
 export const NAMES = ["Player 1", "Player 2"]
 
 export function makeStock() {
-  return Array(10).fill(2)
+  return new Array(10).fill(2)
 }
 
 export function emptyCups() {
-  return Array(CUPS.length).fill(null)
+  return new Array(CUPS.length).fill(null)
 }
 
 export function freshMatch() {
@@ -26,7 +26,7 @@ export function freshMatch() {
     phase: "ready",
     ready: [false, false],
     locked: [false, false],
-    used: [Array(CUPS.length).fill(false), Array(CUPS.length).fill(false)],
+    used: [new Array(CUPS.length).fill(false), new Array(CUPS.length).fill(false)],
     cups: [null, null],
     lead: null,
     scores: [0, 0],

@@ -7,6 +7,14 @@ export default function About() {
       {site.about.paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
+      <ul className="languages">
+        {site.about.languages.map((language) => (
+          <li key={language.name}>
+            <span className="language-name">{language.name}</span>
+            <span className="language-level">{language.level}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

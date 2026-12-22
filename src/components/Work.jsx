@@ -13,7 +13,15 @@ export default function Work() {
                 {role.title}
                 <span className="org">, {role.org}</span>
               </h3>
-              <p>{role.summary}</p>
+              {role.location ? <p className="role-location">{role.location}</p> : null}
+              {role.summary ? <p>{role.summary}</p> : null}
+              {role.highlights ? (
+                <ul className="highlights">
+                  {role.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           </li>
         ))}

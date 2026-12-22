@@ -1,62 +1,222 @@
 export const site = {
-  name: "My name",
-  role: "Role",
+  name: "Verginiu Vacarov",
+  role: "Senior Software Engineer",
+  place: "Chișinău, Moldova",
   intro:
-    "A short line about what you do and the kind of work you want to be known for. Replace this in src/content.js.",
+    "Nine years building scalable web applications and enterprise UI design systems — Vue.js on the front, PHP/Symfony on the back, with AI-assisted workflows in the loop.",
   nav: [
     { id: "about", label: "About" },
     { id: "work", label: "Work" },
-    { id: "projects", label: "Selected work" },
+    { id: "skills", label: "Skills" },
     { id: "contact", label: "Contact" },
   ],
   about: {
     heading: "About",
     paragraphs: [
-      "A few sentences on who you are, where you work, and what you care about. This is placeholder copy until the real details are ready.",
-      "Add another paragraph for background, interests, or the way you like to work. Keep it in this file so the page layout can stay as it is.",
+      "Senior Software Engineer with over nine years of experience building scalable web applications and enterprise UI design systems across Vue.js frontend architectures and PHP/Symfony backend services.",
+      "I use Cursor in day-to-day engineering — multi-file refactoring, component prototyping, and automated test generation — while leading frontend modernization, accessible component library architecture, and Agile/Scrum team mentorship.",
+    ],
+    languages: [
+      { name: "Romanian", level: "Native" },
+      { name: "English", level: "Professional working" },
+      { name: "French", level: "Professional working" },
+      { name: "Russian", level: "Fluent" },
     ],
   },
   work: {
     heading: "Work",
     roles: [
       {
-        title: "Role title",
-        org: "Organization",
-        period: "Year — Year",
-        summary:
-          "What you did in this role, in one or two sentences. Swap in the real title, place, and dates later.",
+        title: "Senior Web UI Developer",
+        org: "Globant",
+        period: "Sep 2023 — Present",
+        location: "Chișinău, Moldova · Remote",
+        highlights: [
+          "Architected and launched an enterprise UI component library from scratch, delivering 100+ accessible, reusable components (WCAG/ARIA) documented in Storybook.",
+          "Integrated Cursor into daily engineering workflows to accelerate multi-file refactoring, component prototyping, and unit test scaffolding while upholding strict code quality standards.",
+          "Managed Rollup build pipelines and multi-version compatibility while providing ongoing cross-team support across multiple internal products.",
+          "Led core Vue ecosystem modernization, establishing scalable frontend architecture and state management standards with Pinia and Vuex.",
+          "Engineered interactive data grids and visualization modules using AgGrid and Highcharts to support complex analytics workflows.",
+          "Mentored and onboarded engineers to accelerate project delivery and uphold code quality across Agile/Scrum teams.",
+        ],
       },
       {
-        title: "Earlier role",
-        org: "Another organization",
-        period: "Year — Year",
-        summary:
-          "A second highlight so the list has a rhythm. Remove or add entries in the roles array.",
+        title: "Full-Stack Developer",
+        org: "Pentalog",
+        period: "Sep 2017 — Sep 2023",
+        location: "Chișinău, Moldova",
+        highlights: [
+          "Translated complex business requirements into scalable technical solutions, leading effort estimation and architectural design.",
+          "Developed and maintained high-performance full-stack applications, backend microservices, and RESTful APIs using PHP, Symfony (API Platform, FOSRestBundle, Twig), Doctrine ORM, RabbitMQ, and JWT Auth.",
+          "Designed and optimized relational database schemas in MySQL and MS SQL while managing containerized deployments with Docker, Docker Compose, and CI/CD pipelines.",
+          "Drove Scrum and Kanban delivery through sprint planning, peer code reviews, automated testing with PHPUnit, and developer mentoring.",
+        ],
+      },
+      {
+        title: "Software Developer Intern",
+        org: "Pentalog / AUF / Lightcyphers",
+        period: "Jun 2016 — Aug 2017",
+        location: "Chișinău, Moldova",
+        highlights: [
+          "Pentalog (Jul 2017 – Aug 2017): developed full-stack features for an interactive collaborative web application using Symfony and Angular.",
+          "Agence Universitaire de la Francophonie – AUF (Oct 2016 – Dec 2016): designed and built dynamic PHP-based user interfaces.",
+          "Lightcyphers (Jun 2016 – Jul 2016): implemented the SMPP messaging protocol in Elixir and managed version control workflows with Git.",
+        ],
       },
     ],
   },
-  projects: {
-    heading: "Selected work",
-    items: [
+  skills: {
+    heading: "Skills",
+    domains: [
       {
-        title: "Project name",
-        meta: "Year",
-        description:
-          "What the project was, who it was for, and why it mattered. One short paragraph is enough.",
+        name: "Frontend & UI",
+        levels: [
+          {
+            label: "Expert",
+            items: [
+              "Vue.js (Vue 2 / 3)",
+              "JavaScript (ES6+)",
+              "HTML5",
+              "CSS3",
+              "SCSS",
+              "Storybook",
+              "AgGrid",
+              "Rollup",
+              "Vite",
+              "Web Accessibility (WCAG / ARIA)",
+              "Design Systems & Atomic Design",
+            ],
+          },
+          {
+            label: "Proficient",
+            items: [
+              "Pinia",
+              "Vuex",
+              "Web Components (Lit)",
+              "Quasar",
+              "Tailwind CSS",
+              "Highcharts",
+              "UX/UI & Figma",
+              "Multi-Version Packaging",
+            ],
+          },
+          {
+            label: "Familiar",
+            items: ["Angular", "TypeScript"],
+          },
+        ],
       },
       {
-        title: "Another project",
-        meta: "Year",
-        description:
-          "A second piece of work. Link, stack, or outcome can go here once you have the details.",
+        name: "Backend & APIs",
+        levels: [
+          {
+            label: "Expert",
+            items: [
+              "PHP",
+              "Symfony (API Platform, FOSRestBundle, Workflow)",
+              "Twig",
+              "Doctrine ORM",
+              "RESTful APIs",
+              "JWT Auth",
+            ],
+          },
+          {
+            label: "Proficient",
+            items: ["RabbitMQ", "Clean Architecture", "Design Patterns & SOLID"],
+          },
+          {
+            label: "Familiar",
+            items: ["Node.js", "Java", "Elixir", "C#"],
+          },
+        ],
       },
       {
-        title: "A third project",
-        meta: "Year",
-        description:
-          "Optional. Delete this card if two is enough, or add more objects to the items array.",
+        name: "AI Tools",
+        levels: [
+          {
+            label: "Proficient",
+            items: [
+              "Cursor AI",
+              "Grok AI",
+              "Prompt Engineering",
+              "AI-Assisted Code Review",
+            ],
+          },
+          {
+            label: "Familiar",
+            items: ["LLM API Integration"],
+          },
+        ],
+      },
+      {
+        name: "Databases",
+        levels: [
+          {
+            label: "Expert",
+            items: [
+              "MySQL",
+              "MS SQL",
+              "DBeaver",
+              "Relational Modeling & Query Optimization",
+            ],
+          },
+          {
+            label: "Proficient",
+            items: ["Oracle"],
+          },
+        ],
+      },
+      {
+        name: "DevOps, Tools & Agile",
+        levels: [
+          {
+            label: "Expert",
+            items: [
+              "JetBrains IDEs (PhpStorm, WebStorm, DataGrip)",
+              "Git (GitHub, GitLab, Bitbucket)",
+              "Scrum / Kanban",
+              "Postman",
+              "Insomnia",
+              "Code Reviews",
+            ],
+          },
+          {
+            label: "Proficient",
+            items: [
+              "Docker",
+              "Docker Compose",
+              "CI/CD Pipelines",
+              "macOS",
+              "Linux (Ubuntu)",
+            ],
+          },
+          {
+            label: "Familiar",
+            items: ["Windows", "PHPUnit", "Jest"],
+          },
+        ],
       },
     ],
+  },
+  education: {
+    heading: "Education",
+    items: [
+      {
+        title: "Bachelor of Engineering in Information Technology",
+        org: "Technical University of Moldova (UTM), Chișinău",
+        period: "2014 — 2018",
+        summary:
+          "Filière Francophone Informatique (FCIM) — curriculum delivered in French.",
+      },
+    ],
+    honors: {
+      heading: "Honors & hackathons",
+      items: [
+        "2nd Degree Diploma — Edusoft Hackathon (2015)",
+        "3rd Degree Diploma — Creative Lab Competition (2016)",
+        "Diplomas of Participation — BEST Hackathon & Start-Up Weekend (2016)",
+      ],
+    },
   },
   games: [
     {
@@ -75,12 +235,13 @@ export const site = {
   ],
   contact: {
     heading: "Contact",
-    line: "A line about how you prefer to be reached.",
-    email: "you@example.com",
+    line: "Based in Chișinău. Email is best; LinkedIn and GitHub are there too.",
+    email: "vervacw@gmail.com",
     links: [
-      { label: "Email", href: "mailto:you@example.com" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/" },
-      { label: "GitHub", href: "https://github.com/" },
+      { label: "Email", href: "mailto:vervacw@gmail.com" },
+      { label: "Phone", href: "tel:+37368320810" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/verginiu-vacarov-565833147" },
+      { label: "GitHub", href: "https://github.com/Vacarov" },
     ],
   },
 }

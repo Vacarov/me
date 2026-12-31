@@ -71,7 +71,7 @@ function Letter({ letter, run }) {
         <h3>{letter.title}</h3>
         <p>{letter.salutation}</p>
         {letter.paragraphs.map((text, index) => (
-          <p key={index} style={{ "--i": index + 1 }}>
+          <p key={text} style={{ "--i": index + 1 }}>
             <Paragraph text={text} highlight={letter.highlight} />
           </p>
         ))}
@@ -97,6 +97,16 @@ export default function Recommendations() {
   const [openCount, setOpenCount] = useState(0)
   const active = recommendations.letters.find((letter) => letter.id === activeId)
 
+  useEffect(() => {
+    const node = dialog.current
+    if (!node) return
+    const closeOnBackdrop = (event) => {
+      if (event.target === node) node.close()
+    }
+    node.addEventListener("click", closeOnBackdrop)
+    return () => node.removeEventListener("click", closeOnBackdrop)
+  }, [])
+
   const open = () => {
     setOpenCount((count) => count + 1)
     dialog.current?.showModal()
@@ -114,9 +124,6 @@ export default function Recommendations() {
         ref={dialog}
         className="recommendations-dialog"
         aria-labelledby="recommendations-title"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close()
-        }}
       >
         <div className="recommendations-body">
           <div className="recommendations-top">
@@ -131,13 +138,12 @@ export default function Recommendations() {
             </form>
           </div>
 
-          <ul className="letter-tabs" role="tablist">
+          <ul className="letter-tabs" aria-label={recommendations.eyebrow}>
             {recommendations.letters.map((letter) => (
-              <li key={letter.id} role="presentation">
+              <li key={letter.id}>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={letter.id === activeId}
+                  aria-pressed={letter.id === activeId}
                   onClick={() => {
                     setActiveId(letter.id)
                     setOpenCount((count) => count + 1)
@@ -148,7 +154,7 @@ export default function Recommendations() {
                 </button>
               </li>
             ))}
-            <li role="presentation" className="letter-tab-upcoming">
+            <li className="letter-tab-upcoming">
               <span className="status-dot" aria-hidden="true" />
               {recommendations.upcoming}
             </li>

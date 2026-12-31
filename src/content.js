@@ -1,9 +1,29 @@
+import aufLogo from "./assets/logos/auf.png"
+import globantLogo from "./assets/logos/globant.png"
+import lightcyphersLogo from "./assets/logos/lightcyphers.png"
+import pentalogLogo from "./assets/logos/pentalog.png"
+
+const logos = {
+  globant: { src: globantLogo, alt: "Globant" },
+  pentalog: { src: pentalogLogo, alt: "Pentalog" },
+  auf: { src: aufLogo, alt: "Agence Universitaire de la Francophonie" },
+  lightcyphers: { src: lightcyphersLogo, alt: "Lightcyphers" },
+}
+
 export const site = {
   name: "Verginiu Vacarov",
   role: "Senior Software Engineer",
   place: "Chișinău, Moldova",
+  greeting: "Hi, I'm Verginiu",
   intro:
-    "Nine years building scalable web applications and enterprise UI design systems — Vue.js on the front, PHP/Symfony on the back, with AI-assisted workflows in the loop.",
+    "Hello from Chișinău! For nine years I've been building web apps and design systems people enjoy using — Vue.js on the front, Symfony on the back, and AI in the loop.",
+  status: "Currently building design systems at Globant",
+  cta: {
+    primary: { label: "Say hello", href: "mailto:vervacw@gmail.com" },
+    secondary: { label: "See my work", hash: "#work" },
+  },
+  gamesLabel: "Beat me at a game",
+  testimonials: [],
   nav: [
     { id: "about", label: "About" },
     { id: "work", label: "Work" },
@@ -29,6 +49,7 @@ export const site = {
       {
         title: "Senior Web UI Developer",
         org: "Globant",
+        logos: [logos.globant],
         period: "Sep 2023 — Present",
         location: "Chișinău, Moldova · Remote",
         highlights: [
@@ -43,6 +64,7 @@ export const site = {
       {
         title: "Full-Stack Developer",
         org: "Pentalog",
+        logos: [logos.pentalog],
         period: "Sep 2017 — Sep 2023",
         location: "Chișinău, Moldova",
         highlights: [
@@ -58,9 +80,18 @@ export const site = {
         period: "Jun 2016 — Aug 2017",
         location: "Chișinău, Moldova",
         highlights: [
-          "Pentalog (Jul 2017 – Aug 2017): developed full-stack features for an interactive collaborative web application using Symfony and Angular.",
-          "Agence Universitaire de la Francophonie – AUF (Oct 2016 – Dec 2016): designed and built dynamic PHP-based user interfaces.",
-          "Lightcyphers (Jun 2016 – Jul 2016): implemented the SMPP messaging protocol in Elixir and managed version control workflows with Git.",
+          {
+            logo: logos.pentalog,
+            text: "Pentalog (Jul 2017 – Aug 2017): developed full-stack features for an interactive collaborative web application using Symfony and Angular.",
+          },
+          {
+            logo: logos.auf,
+            text: "Agence Universitaire de la Francophonie – AUF (Oct 2016 – Dec 2016): designed and built dynamic PHP-based user interfaces.",
+          },
+          {
+            logo: logos.lightcyphers,
+            text: "Lightcyphers (Jun 2016 – Jul 2016): implemented the SMPP messaging protocol in Elixir and managed version control workflows with Git.",
+          },
         ],
       },
     ],

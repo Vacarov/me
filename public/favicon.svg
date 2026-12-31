@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#14120f"/>
-  <text x="16" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#e7c48a">M</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6c58b"/>
+      <stop offset="55%" stop-color="#c8643b"/>
+      <stop offset="100%" stop-color="#eea6a0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#fffaf3" stroke="#e3b9a2" stroke-width="1.5"/>
+  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 15 L19 33 L27 15" stroke="#2a1f17"/>
+    <path d="M21 15 L29 33 L37 15" stroke="url(#s)"/>
+  </g>
 </svg>

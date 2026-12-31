@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { site } from "../content.js"
+import Logo from "./Logo.jsx"
+import Testimonials from "./Testimonials.jsx"
 
 export default function Header() {
   const [current, setCurrent] = useState("")
@@ -28,20 +30,10 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link className="brand" to="/">
-        {site.name}
+        <Logo size={38} />
       </Link>
       <nav aria-label="Sections">
-        <ul>
-          <li>
-            <NavLink
-              to="/games"
-              className={({ isActive }) =>
-                isActive ? "nav-games is-active" : "nav-games"
-              }
-            >
-              Games
-            </NavLink>
-          </li>
+        <ul className="nav-sections">
           {site.nav.map((item) => (
             <li key={item.id}>
               <Link
@@ -52,6 +44,21 @@ export default function Header() {
               </Link>
             </li>
           ))}
+        </ul>
+        <ul className="nav-aside">
+          <li>
+            <NavLink
+              to="/games"
+              className={({ isActive }) =>
+                isActive ? "nav-games is-active" : "nav-games"
+              }
+            >
+              {site.gamesLabel}
+            </NavLink>
+          </li>
+          <li>
+            <Testimonials />
+          </li>
         </ul>
       </nav>
     </header>

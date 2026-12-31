@@ -4,8 +4,8 @@ import { site } from "../content.js"
 export default function Games() {
   return (
     <main className="games-page">
-      <p className="role">Play</p>
-      <h1>Games</h1>
+      <p className="role">Games</p>
+      <h1>Beat me</h1>
       <ul className="game-list">
         {site.games.map((game) => (
           <li key={game.slug}>

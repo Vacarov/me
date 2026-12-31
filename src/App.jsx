@@ -17,7 +17,16 @@ export default function App() {
         <Route path="/games/:slug" element={<Game />} />
       </Routes>
       <footer>
-        <p>{site.name}</p>
+        <div className="footer-inner">
+          <p>{site.name}</p>
+          <p className="built-with">
+            {site.builtWith.lead} <strong>{site.builtWith.react}</strong>
+            {site.builtWith.middle} <strong>{site.builtWith.cursor}</strong>
+            <span className="built-with-spark" aria-hidden="true">
+              ✦
+            </span>
+          </p>
+        </div>
       </footer>
     </BrowserRouter>
   )

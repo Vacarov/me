@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
 import { site } from "../content.js"
 import Logo from "./Logo.jsx"
-import Testimonials from "./Testimonials.jsx"
+import Recommendations from "./Recommendations.jsx"
 
 export default function Header() {
   const [current, setCurrent] = useState("")
@@ -57,7 +57,7 @@ export default function Header() {
             </NavLink>
           </li>
           <li>
-            <Testimonials />
+            <Recommendations />
           </li>
         </ul>
       </nav>

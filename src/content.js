@@ -1,3 +1,4 @@
+import cegedimLetter from "./assets/letters/recommendation-cegedim-cristian-lupu.docx?url"
 import aufLogo from "./assets/logos/auf.png"
 import globantLogo from "./assets/logos/globant.png"
 import lightcyphersLogo from "./assets/logos/lightcyphers.png"
@@ -23,7 +24,52 @@ export const site = {
     secondary: { label: "See my work", hash: "#work" },
   },
   gamesLabel: "Beat me at a game",
-  testimonials: [],
+  builtWith: {
+    lead: "Hand-built with",
+    react: "React",
+    middle: ", pair-programmed with",
+    cursor: "Cursor",
+  },
+  recommendations: {
+    label: "Recommendations",
+    eyebrow: "Letters of recommendation",
+    upcoming: "Another letter is on its way",
+    downloadLabel: "Download original",
+    letters: [
+      {
+        id: "cegedim",
+        date: "22 December 2026",
+        title: "Letter of Recommendation",
+        salutation: "To whom it may concern,",
+        highlight: "Verginiu never stands still.",
+        file: {
+          href: cegedimLetter,
+          name: "Verginiu-Vacarov-Recommendation-Cegedim.docx",
+          type: "DOCX",
+          size: "54 KB",
+        },
+        paragraphs: [
+          "It is a real pleasure for me to recommend Verginiu VACAROV, who worked with Cegedim as an external developer for eight years, across several projects. Except for the first project, I did not manage him directly, but I followed his work closely over that time.",
+          "Verginiu joined us as a junior full-stack PHP developer. When our needs evolved, he willingly took on a new challenge and moved to a front-end role built on JavaScript. Verginiu embraced the change with curiosity and determination, and together with the technical lead put the basis of a five developers’ team. Today he is a senior contributor and a reliable reference for the people around him. Seeing that journey over the years has been genuinely impressive.",
+          "What I have always appreciated is that Verginiu never stands still. He takes a real interest in the evolution of our technical stack and regularly suggests ways to keep our tools and practices modern, which has benefited the quality of our applications and our teams. He is equally generous with his time: Verginiu has helped many newcomers find their feet by sharing knowledge patiently and making them feel welcome. Several colleagues have told me how much that support meant to them.",
+          "Throughout these eight years, Verginiu's professionalism never wavered. He is reliable, communicates clearly and takes ownership of the work. He worked well with colleagues, stakeholders and other contractors, and met each challenge we gave him with the same seriousness. In an environment where contractors often come and go, a collaboration of this length reflects the confidence we had in him.",
+          "I recommend Verginiu without reservation and I am confident he will bring the same value to any organization. I am happy to answer any questions.",
+        ],
+        signoff: "Best regards,",
+        author: {
+          name: "Cristian Lupu",
+          role: "R&D Dpt. Manager",
+          org: "Cegedim Service Center Romania",
+          email: "cristian.lupu@cegedim.com",
+        },
+        facts: [
+          { value: "8", label: "years together" },
+          { value: "5", label: "dev team co-founded" },
+          { value: "PHP → JS", label: "role evolution" },
+        ],
+      },
+    ],
+  },
   nav: [
     { id: "about", label: "About" },
     { id: "work", label: "Work" },
